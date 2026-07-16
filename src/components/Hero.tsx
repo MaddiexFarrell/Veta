@@ -1,76 +1,49 @@
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[-10rem] h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-brand-500/25 blur-[120px]" />
-        <div className="absolute right-[-10rem] top-40 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/15 blur-[120px]" />
-      </div>
+    <section className="relative">
+      <div
+        className="relative bg-cover bg-top"
+        style={{ backgroundImage: "url('/hero.png')" }}
+      >
+        {/* soft scrim to lift text off the busy sky for legibility */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-page/40 via-page/10 to-transparent" />
 
-      <div className="mx-auto max-w-7xl px-6 pb-24 pt-20 text-center sm:pt-28">
-        <a
-          href="#features"
-          className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-200"
-        >
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          New — Veta 2.0 is live
-        </a>
+        {/* fade image into the page at the bottom */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-page" />
 
-        <h1 className="mx-auto max-w-4xl text-balance text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl">
-          Launch faster.{" "}
-          <span className="bg-gradient-to-r from-brand-400 via-brand-500 to-fuchsia-400 bg-clip-text text-transparent">
-            Grow smarter.
-          </span>
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-slate-300">
-          Veta is the all-in-one platform that helps modern teams ship their
-          product, delight customers, and scale revenue — without the busywork.
-        </p>
-
-        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <div className="relative mx-auto flex min-h-[92vh] max-w-7xl flex-col items-center justify-end px-6 pb-24 pt-40 text-center">
           <a
-            href="#cta"
-            className="w-full rounded-full bg-brand-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-400 sm:w-auto"
+            href="#features"
+            className="group mb-8 inline-flex animate-fade-up items-center gap-2 rounded-full bg-ink/50 px-4 py-1.5 text-xs font-medium text-page backdrop-blur-md"
           >
-            Start for free
+            Review your top candidates today, not next week
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="transition-transform group-hover:translate-x-0.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 6l6 6-6 6" />
+            </svg>
           </a>
-          <a
-            href="#how"
-            className="w-full rounded-full border border-white/15 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
-          >
-            See how it works
-          </a>
-        </div>
 
-        <p className="mt-4 text-xs text-slate-400">
-          No credit card required · Free 14-day trial
-        </p>
+          <h1 className="max-w-3xl animate-fade-up text-balance text-4xl font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl" style={{ animationDelay: "80ms" }}>
+            Hire for what a resume screen can&rsquo;t show.
+          </h1>
 
-        <div className="relative mx-auto mt-16 max-w-5xl">
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-black/40 backdrop-blur">
-            <div className="flex items-center gap-1.5 px-3 py-2">
-              <span className="h-3 w-3 rounded-full bg-red-400/80" />
-              <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
-              <span className="h-3 w-3 rounded-full bg-green-400/80" />
-            </div>
-            <div className="grid gap-4 rounded-xl bg-gradient-to-br from-slate-900 to-ink p-6 sm:grid-cols-3">
-              {[
-                { label: "Revenue", value: "$128,400", sub: "+24% MoM" },
-                { label: "Active users", value: "18,240", sub: "+12% WoW" },
-                { label: "Conversion", value: "6.8%", sub: "+1.4 pts" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-lg border border-white/10 bg-white/5 p-5 text-left"
-                >
-                  <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                    {stat.label}
-                  </p>
-                  <p className="mt-2 text-2xl font-bold text-white">{stat.value}</p>
-                  <p className="mt-1 text-xs font-medium text-emerald-400">{stat.sub}</p>
-                </div>
-              ))}
-            </div>
+          <p className="mt-6 max-w-xl animate-fade-up text-pretty text-lg font-normal text-ink-soft" style={{ animationDelay: "160ms" }}>
+            Customizable, role-specific Smart Assessments that help you know who
+            to interview up front.
+          </p>
+
+          <div className="mt-9 flex animate-fade-up flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "240ms" }}>
+            <a
+              href="#request-form"
+              className="w-full rounded-full bg-ink px-8 py-3.5 text-sm font-semibold text-page transition hover:bg-ink-soft sm:w-auto"
+            >
+              Get started
+            </a>
+            <a
+              href="#pricing"
+              className="w-full rounded-full border border-ink/20 bg-page/70 px-8 py-3.5 text-sm font-semibold text-ink backdrop-blur transition hover:bg-page sm:w-auto"
+            >
+              See pricing
+            </a>
           </div>
         </div>
       </div>

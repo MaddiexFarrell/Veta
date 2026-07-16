@@ -1,35 +1,58 @@
+import { Reveal } from "./Reveal";
+
 export function CTA() {
   return (
-    <section id="cta" className="px-6 py-24">
-      <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-brand-600 via-brand-500 to-fuchsia-500 px-8 py-16 text-center">
-        <div className="pointer-events-none absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:24px_24px]" />
-        <div className="relative">
-          <h2 className="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Ready to build something great?
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">
-            Join thousands of teams growing faster with Veta. Get started free today.
-          </p>
+    <section id="cta" className="bg-cream px-6 py-24 text-ink">
+      <div className="relative mx-auto max-w-5xl px-8 sm:px-12">
+        <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
+          <Reveal>
+            <p className="eyebrow text-teal">Get started</p>
+            <h2 className="mt-4 max-w-md text-3xl font-medium tracking-tight sm:text-4xl">
+              Experience the future of hiring.
+            </h2>
+            <p className="mt-4 max-w-md text-base text-muted">
+              Drop Hiring Intelligence into your workflow and watch it supercharge
+              your process, so you can focus where it matters most: connecting
+              with the rockstars.
+            </p>
+          </Reveal>
+
           <form
+            id="request-form"
             onSubmit={(e) => e.preventDefault()}
-            className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
+            className="scroll-mt-24 rounded-lg border border-line bg-page p-6"
           >
-            <input
-              type="email"
-              required
-              placeholder="Enter your email"
-              className="w-full rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm text-white placeholder:text-white/60 focus:border-white/40 focus:outline-none"
-            />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <input
+                type="text"
+                required
+                placeholder="Full name"
+                className="w-full rounded-md border border-line bg-page px-4 py-3 text-sm text-ink placeholder:text-faint focus:border-teal focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Company"
+                className="w-full rounded-md border border-line bg-page px-4 py-3 text-sm text-ink placeholder:text-faint focus:border-teal focus:outline-none"
+              />
+              <input
+                type="email"
+                required
+                placeholder="Email"
+                className="w-full rounded-md border border-line bg-page px-4 py-3 text-sm text-ink placeholder:text-faint focus:border-teal focus:outline-none"
+              />
+              <input
+                type="tel"
+                placeholder="Phone"
+                className="w-full rounded-md border border-line bg-page px-4 py-3 text-sm text-ink placeholder:text-faint focus:border-teal focus:outline-none"
+              />
+            </div>
             <button
               type="submit"
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-600 transition hover:bg-white/90"
+              className="mt-4 w-full rounded-full bg-teal px-6 py-3 text-sm font-semibold text-page transition hover:bg-teal-700"
             >
-              Get started
+              Request information
             </button>
           </form>
-          <p className="mt-3 text-xs text-white/70">
-            Free 14-day trial · No credit card required
-          </p>
         </div>
       </div>
     </section>

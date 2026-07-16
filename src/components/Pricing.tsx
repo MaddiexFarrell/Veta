@@ -1,96 +1,112 @@
+import { Reveal } from "./Reveal";
+
 const plans = [
   {
     name: "Starter",
-    price: "$0",
-    period: "/mo",
-    desc: "For individuals getting started.",
-    features: ["Up to 3 projects", "Basic analytics", "Community support"],
-    cta: "Start free",
-    highlighted: false,
-  },
-  {
-    name: "Growth",
-    price: "$29",
-    period: "/mo",
-    desc: "For teams ready to scale.",
+    price: "$1",
+    period: "/assessment",
+    desc: "Perfect for small businesses with occasional hiring needs.",
     features: [
-      "Unlimited projects",
-      "Advanced analytics",
-      "Automations",
-      "Priority support",
+      "Unlimited active job assessments",
+      "Pay only when a candidate completes an assessment",
+      "Email support",
     ],
-    cta: "Start 14-day trial",
-    highlighted: true,
+    cta: "Get started",
+    highlighted: false,
   },
   {
     name: "Enterprise",
-    price: "Custom",
-    period: "",
-    desc: "For organizations with advanced needs.",
-    features: ["SSO & SAML", "Dedicated manager", "SLA & audit logs", "Custom integrations"],
-    cta: "Contact sales",
-    highlighted: false,
+    price: "$500",
+    period: "/user/month",
+    desc: "For organizations with high-volume hiring needs.",
+    features: [
+      "Unlimited active job assessments",
+      "Unlimited candidate assessments per month",
+      "Dedicated account manager",
+    ],
+    cta: "Get started",
+    highlighted: true,
   },
 ];
 
 export function Pricing() {
   return (
-    <section id="pricing" className="border-y border-white/5 bg-white/[0.02] py-24">
+    <section id="pricing" className="border-t border-line py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-400">
-            Pricing
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Simple, transparent pricing
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-teal">Pricing</p>
+          <h2 className="mt-3 text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+            Simple &amp; transparent pricing.
           </h2>
-          <p className="mt-4 text-lg text-slate-300">
-            Start free. Upgrade when you're ready. Cancel anytime.
+          <p className="mt-4 text-lg text-muted">
+            Choose the plan that works best for your hiring needs.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-16 grid items-start gap-6 lg:grid-cols-3">
-          {plans.map((plan) => (
-            <div
+        <div className="mx-auto mt-16 grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
+          {plans.map((plan, i) => (
+            <Reveal
               key={plan.name}
-              className={`relative rounded-2xl border p-8 ${
+              delay={i * 90}
+              className={`relative flex flex-col overflow-hidden rounded-xl border bg-cream/50 p-8 text-ink transition duration-300 hover:-translate-y-1 ${
                 plan.highlighted
-                  ? "border-brand-500/50 bg-gradient-to-b from-brand-500/10 to-transparent shadow-xl shadow-brand-500/10"
-                  : "border-white/10 bg-white/[0.03]"
+                  ? "border-teal shadow-lg shadow-ink/5"
+                  : "border-line hover:border-ink/20"
               }`}
             >
-              {plan.highlighted && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-3 py-1 text-xs font-semibold text-white">
-                  Most popular
-                </span>
-              )}
-              <h3 className="text-lg font-semibold text-white">{plan.name}</h3>
-              <p className="mt-2 text-sm text-slate-400">{plan.desc}</p>
-              <p className="mt-6 flex items-end gap-1">
-                <span className="text-4xl font-extrabold text-white">{plan.price}</span>
-                <span className="mb-1 text-sm text-slate-400">{plan.period}</span>
-              </p>
-              <ul className="mt-6 space-y-3">
-                {plan.features.map((feat) => (
-                  <li key={feat} className="flex items-center gap-2 text-sm text-slate-300">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-brand-400">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                    {feat}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#cta"
-                className={`mt-8 block rounded-full px-5 py-3 text-center text-sm font-semibold transition ${
-                  plan.highlighted
-                    ? "bg-brand-500 text-white shadow-lg shadow-brand-500/30 hover:bg-brand-400"
-                    : "border border-white/15 bg-white/5 text-white hover:bg-white/10"
-                }`}
-              >
-                {plan.cta}
-              </a>
-            </div>
+              <div className="relative flex flex-1 flex-col">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-semibold text-ink">{plan.name}</h3>
+                  {plan.highlighted && (
+                    <span className="rounded-full bg-teal px-3 py-1 text-xs font-semibold text-page">
+                      Most popular
+                    </span>
+                  )}
+                </div>
+
+                <p className="mt-2 text-sm text-muted">{plan.desc}</p>
+
+                <p className="mt-6 flex items-end gap-1">
+                  <span
+                    className={`text-4xl font-semibold tracking-tight ${
+                      plan.highlighted ? "text-teal" : "text-ink"
+                    }`}
+                  >
+                    {plan.price}
+                  </span>
+                  <span className="mb-1 text-sm text-muted">{plan.period}</span>
+                </p>
+
+                <div className="mt-6 border-t border-line" />
+
+                <ul className="mb-8 mt-6 space-y-3">
+                  {plan.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className="flex items-start gap-3 text-sm text-muted"
+                    >
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal/10 text-teal">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      </span>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href="#request-form"
+                  className={`mt-auto block rounded-full px-5 py-3 text-center text-sm font-semibold transition ${
+                    plan.highlighted
+                      ? "bg-teal text-page hover:bg-teal-700"
+                      : "bg-ink text-page hover:bg-ink-soft"
+                  }`}
+                >
+                  {plan.cta}
+                </a>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

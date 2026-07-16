@@ -1,18 +1,7 @@
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" fill="none" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill="url(#veta-grad)" />
-      <path
-        d="M9 10.5l4.6 11h1.2l4.6-11h-2.4l-2.8 7.2-2.8-7.2H9z"
-        fill="white"
-      />
-      <path d="M20.5 10.5h3.2v2h-3.2v-2z" fill="white" opacity="0.85" />
-      <defs>
-        <linearGradient id="veta-grad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#818cf8" />
-          <stop offset="1" stopColor="#4f46e5" />
-        </linearGradient>
-      </defs>
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+      <path d="M12 1.5c.5 0 .9.4.9.9v6.05l4.28-4.28a.9.9 0 0 1 1.27 1.27l-4.28 4.28h6.05a.9.9 0 1 1 0 1.8h-6.05l4.28 4.28a.9.9 0 0 1-1.27 1.27l-4.28-4.28v6.05a.9.9 0 1 1-1.8 0v-6.05l-4.28 4.28a.9.9 0 0 1-1.27-1.27l4.28-4.28H3.6a.9.9 0 1 1 0-1.8h6.05L5.37 5.44a.9.9 0 0 1 1.27-1.27l4.28 4.28V2.4c0-.5.4-.9.9-.9z" />
     </svg>
   );
 }

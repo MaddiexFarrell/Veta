@@ -1,41 +1,49 @@
+import { Reveal } from "./Reveal";
+
 const steps = [
   {
-    step: "01",
-    title: "Create your account",
-    desc: "Sign up in seconds and connect your existing tools with a few clicks.",
+    n: "01",
+    title: "Build your assessment",
+    desc: "Create a customizable, role-specific Smart Assessment. Write your own questions or have them generated for you.",
   },
   {
-    step: "02",
-    title: "Customize your workspace",
-    desc: "Tailor Veta to your team with flexible workflows, roles, and dashboards.",
+    n: "02",
+    title: "Share the link",
+    desc: "Drop the link into your existing workflow. Get notified the moment a qualified candidate is found.",
   },
   {
-    step: "03",
-    title: "Launch and grow",
-    desc: "Go live, track your progress, and scale confidently with real-time data.",
+    n: "03",
+    title: "Review qualified candidates",
+    desc: "Start with the candidates automatically recommended as qualified, each with strengths, fit, and areas for improvement.",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="how" className="border-y border-white/5 bg-white/[0.02] py-24">
+    <section id="how" className="border-t border-line py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand-400">
-            How it works
-          </p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            Up and running in three steps
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow text-teal">The process</p>
+          <h2 className="mt-3 text-3xl font-medium tracking-tight text-ink sm:text-4xl">
+            From open role to qualified shortlist.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
-          {steps.map((s) => (
-            <div key={s.step} className="relative">
-              <span className="text-5xl font-black text-white/10">{s.step}</span>
-              <h3 className="mt-3 text-xl font-semibold text-white">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">{s.desc}</p>
-            </div>
+        <div className="mt-16 grid gap-px overflow-hidden border-t border-line sm:grid-cols-3">
+          {steps.map((step, i) => (
+            <Reveal
+              key={step.n}
+              delay={i * 90}
+              className="border-line pt-8 sm:border-l sm:pl-8 sm:first:border-l-0 sm:first:pl-0"
+            >
+              <span className="text-sm font-semibold text-teal">{step.n}</span>
+              <h3 className="mt-4 text-base font-semibold text-ink">
+                {step.title}
+              </h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted">
+                {step.desc}
+              </p>
+            </Reveal>
           ))}
         </div>
       </div>
